@@ -6,7 +6,7 @@ import {
   situacoes, situacaoValida,
 } from './chamados'
 import type { Chamado, Prioridade, Situacao } from './chamados'
-import { carregarChamados, salvarChamados } from './armazenamento'
+import { listarChamados, enviarChamado, enviarSituacao } from './api'
 import './estilos.css'
 
 const nomesPrioridades: Record<Prioridade, string> = {
@@ -22,57 +22,59 @@ const nomesSituacoes: Record<Situacao, string> = {
 }
 
 function App() {
-  const [chamados, setChamados] = useState(carregarChamados)
-  const [filtro, setFiltro] = useState<Situacao | 'todos'>('todos')
-  const [mensagem, setMensagem] = useState('')
-  const [erroAoSalvar, setErroAoSalvar] = useState(false)
+  const [chamados, setChamados] = useState<Chamado[]>([])
+const [filtro, setFiltro] = useState<Situacao | 'todos'>('todos')
+const [mensagem, setMensagem] = useState('')
+const [erroDeRede, setErroDeRede] = useState(false)
 
-  useEffect(() => {
-    try {
-      salvarChamados(chamados)
-      setErroAoSalvar(false)
-    } catch {
-      setErroAoSalvar(true)
-    }
-  }, [chamados])
+useEffect(() => {
+  listarChamados()
+    .then(dados => { setChamados(dados); setErroDeRede(false) })
+    .catch(() => setErroDeRede(true))
+}, [])
 
   const pendencias = contarPendencias(chamados)
   const visiveis = chamados.filter(chamado => filtro === 'todos' || chamado.situacao === filtro)
 
-  function cadastrar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault()
-    const formulario = evento.currentTarget
-    const dados = new FormData(formulario)
-    const chamado = criarChamado(
-      crypto.randomUUID(),
-      String(dados.get('ambiente') ?? ''),
-      String(dados.get('titulo') ?? ''),
-      String(dados.get('descricao') ?? ''),
-      dados.get('prioridade'),
-    )
-
-    if (!chamado) {
-      setMensagem('Preencha todos os campos e selecione uma prioridade válida.')
-      return
-    }
-
-    setChamados(atuais => [chamado, ...atuais])
+  async function cadastrar(evento: FormEvent<HTMLFormElement>) {
+  evento.preventDefault()
+  const formulario = evento.currentTarget
+  const dados = new FormData(formulario)
+  const chamado = criarChamado(
+    crypto.randomUUID(),
+    String(dados.get('ambiente') ?? ''),
+    String(dados.get('titulo') ?? ''),
+    String(dados.get('descricao') ?? ''),
+    dados.get('prioridade'),
+  )
+  if (!chamado) {
+    setMensagem('Preencha todos os campos e selecione uma prioridade válida.')
+    return
+  }
+  try {
+    const salvo = await enviarChamado(chamado)
+    setChamados(atuais => [salvo, ...atuais])
     setFiltro('todos')
     setMensagem('Chamado cadastrado.')
     formulario.reset()
+  } catch (e) {
+    setMensagem(e instanceof Error ? e.message : 'Não foi possível cadastrar.')
   }
+}
 
-  function atualizarChamado(chamado: Chamado, destino: Situacao) {
-    if (mudarSituacao(chamado, destino) === chamado) {
-      setMensagem('Inicie o atendimento antes de concluir o chamado.')
-      return
-    }
-
-    setChamados(atuais => atuais.map(item =>
-      item.id === chamado.id ? mudarSituacao(item, destino) : item,
-    ))
+  async function atualizarChamado(chamado: Chamado, destino: Situacao) {
+  if (mudarSituacao(chamado, destino) === chamado) {
+    setMensagem('Inicie o atendimento antes de concluir o chamado.')
+    return
+  }
+  try {
+    const atualizado = await enviarSituacao(chamado.id, destino)
+    setChamados(atuais => atuais.map(i => (i.id === atualizado.id ? atualizado : i)))
     setMensagem(destino === 'concluido' ? 'Chamado concluído.' : 'Atendimento iniciado.')
+  } catch (e) {
+    setMensagem(e instanceof Error ? e.message : 'Não foi possível atualizar.')
   }
+}
 
   return (
     <main>
@@ -151,7 +153,7 @@ function App() {
           </ul>
         </section>
       </div>
-      {erroAoSalvar && <p role="alert">O navegador não conseguiu salvar os chamados neste dispositivo.</p>}
+      {erroDeRede && <p role="alert">Não foi possível falar com o servidor.</p>}
     </main>
   )
 }
