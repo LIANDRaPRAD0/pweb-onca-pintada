@@ -34,9 +34,9 @@ function popular(): void {
 
   const tecnicos = [
     ["Carlos Mendes", "TI e Redes", "carlos.mendes@campus.edu.br", "(69) 99911-1001"],
-      ["Liluyoud Cury de Lacerda", "TI e Kobol", "lilo.cury@campus.edu.br", "(69) 99922-2002"],
+    ["Liluyoud Cury de Lacerda", "TI e Cobol", "lilo.cury@campus.edu.br", "(69) 99922-2002"],
     ["Mariana Souza", "Elétrica e Climatização", "mariana.souza@campus.edu.br", "(69) 99933-3003"],
-    ["Rafael Oliveira", "Manutenção Predial", "rafael.oliveira@campus.edu.br", "(69) 99944-4004"]
+    ["Rafael Oliveira", "Manutenção Predial", "rafael.oliveira@campus.edu.br", "(69) 99944-4004"],
   ] as const;
 
   for (const [nome, especialidade, email, telefone] of tecnicos) {
@@ -62,15 +62,15 @@ function popular(): void {
       "Unidade evaporadora próxima à porta está vazando água durante as aulas.",
       "media",
       "em atendimento",
-      4,
-      2,
+      6,
+      3,
     ],
     [
       "Ponto de rede sem conexão",
       "Tomada de rede da bancada 4 está sem link no switch.",
       "media",
       "aberto",
-      1,
+      2,
       1,
     ],
     [
@@ -78,16 +78,16 @@ function popular(): void {
       "Duas luminárias LED próximas à entrada principal pararam de acender.",
       "baixa",
       "concluido",
+      5,
       3,
-      2,
     ],
     [
       "Fechadura da porta emperrada",
       "A maçaneta da porta lateral está travando ao fechar por dentro.",
       "alta",
       "em atendimento",
-      2,
-      3,
+      4,
+      4,
     ],
   ] as const;
 
@@ -95,7 +95,9 @@ function popular(): void {
     inserirChamado.run(titulo, descricao, prioridade, situacao, ambienteId, tecnicoId);
   }
 
-  console.log("Banco populado com sucesso: 5 ambientes, 3 técnicos e 5 chamados.");
+  console.log(
+    `Banco populado com sucesso: ${ambientes.length} ambientes, ${tecnicos.length} técnicos e ${chamados.length} chamados.`
+  );
 }
 
 popular();
