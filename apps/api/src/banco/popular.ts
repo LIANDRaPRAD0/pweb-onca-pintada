@@ -17,7 +17,7 @@ function popular(): void {
   const ambientes = [
     ["Laboratório de Informática 01", "Bloco A", "30 computadores e projetor"],
     ["Laboratório de Informática 02", "Bloco B", "40 computadores e projetor"],
-    ["Banheiros", "Área Comum", "5 cabines por banheiro"]
+    ["Banheiros", "Área Comum", "5 cabines por banheiro"],
     ["Auditório Central", "Bloco B", "Capacidade para 200 pessoas"],
     ["Biblioteca Setorial", "Bloco C", "Acervo geral e salas de estudo"],
     ["Sala 33", "Bloco A", "Sala de aula teórica — 2º andar"],
@@ -34,7 +34,7 @@ function popular(): void {
 
   const tecnicos = [
     ["Carlos Mendes", "TI e Redes", "carlos.mendes@campus.edu.br", "(69) 99911-1001"],
-      ["Liluyoud Cury de Lacerda", "TI e Kobol", "lilo.cury@campus.edu.br", "(69) 99922-2002"]
+      ["Liluyoud Cury de Lacerda", "TI e Kobol", "lilo.cury@campus.edu.br", "(69) 99922-2002"],
     ["Mariana Souza", "Elétrica e Climatização", "mariana.souza@campus.edu.br", "(69) 99933-3003"],
     ["Rafael Oliveira", "Manutenção Predial", "rafael.oliveira@campus.edu.br", "(69) 99944-4004"]
   ] as const;
