@@ -1,0 +1,14 @@
+{
+  "name": "@chamados/api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@chamados/tipos": "workspace:*"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "chamados-manutencao",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter '*' dev",
+    "dev:api": "bun --filter @chamados/api dev",
+    "dev:web": "bun --filter @chamados/web dev",
+    "banco:popular": "bun run apps/api/src/banco/popular.ts",
+    "build": "bun --filter '*' build",
+    "test": "bun --filter @chamados/api test"
+  }
+}
